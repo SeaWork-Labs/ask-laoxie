@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1080px;
+  font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -80px, rgba(244,63,94,.26), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 90% 22%, rgba(76,5,25,.55), transparent 65%),
+    radial-gradient(ellipse 700px 400px at 5% 65%, rgba(60,5,22,.5), transparent 65%),
+    linear-gradient(180deg,#170409 0%,#26060f 30%,#2d0813 55%,#1a050b 100%);
+  color:#f3eefc;
+  padding:88px 60px 70px;
+  position:relative;
+  overflow:hidden;
+}
+/* 科技网格 + 星点 */
+.grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(253,164,175,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(253,164,175,.06) 1px, transparent 1px);
+  background-size:72px 72px;
+  pointer-events:none;
+}
+.star { position:absolute; border-radius:50%; background:#fda4af; opacity:.5; box-shadow:0 0 8px 2px rgba(253,164,175,.45); }
+.wrap { position:relative; z-index:2; }
+
+/* 顶部品牌 */
+.brand { text-align:center; }
+.badge {
+  display:inline-block; padding:14px 42px; border-radius:999px;
+  border:1px solid rgba(253,164,175,.5);
+  background:linear-gradient(90deg, rgba(244,63,94,.25), rgba(251,113,133,.15));
+  font-size:30px; letter-spacing:10px; color:#fecdd3; font-weight:500;
+}
+.brand h1 {
+  margin-top:30px; font-family:"Noto Serif CJK SC",serif;
+  font-size:64px; font-weight:900; letter-spacing:6px;
+  background:linear-gradient(90deg,#ffe4e6 10%,#fb7185 45%,#fda4af 80%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.brand .sub { margin-top:18px; font-size:26px; letter-spacing:14px; color:#fb7185; }
+.line { height:2px; margin:44px auto 0; width:82%;
+  background:linear-gradient(90deg, transparent, #f43f5e 30%, #fda4af 50%, #f43f5e 70%, transparent); }
+
+/* 四码主视觉 */
+.code-block { text-align:center; margin-top:56px; }
+.code-letters { display:flex; justify-content:center; gap:34px; }
+.code-letter {
+  width:158px; height:158px; border-radius:28px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Noto Serif CJK SC",serif; font-size:96px; font-weight:900; color:#fff;
+  background:linear-gradient(160deg, rgba(244,63,94,.32), rgba(159,18,57,.3));
+  border:2px solid rgba(253,164,175,.65);
+  box-shadow:0 0 44px rgba(244,63,94,.5), inset 0 0 30px rgba(255,255,255,.08);
+  text-shadow:0 0 26px rgba(255,228,230,.9);
+}
+.code-tag { margin-top:26px; font-size:29px; letter-spacing:6px; color:#fda4af; }
+.score-line { margin-top:34px; }
+.score-num {
+  font-family:"Noto Serif CJK SC",serif; font-size:118px; font-weight:900; line-height:1;
+  background:linear-gradient(180deg,#fef3c7 15%,#fb7185 60%,#f43f5e 90%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  text-shadow:0 0 50px rgba(251,113,133,.25);
+}
+.score-num small { font-size:44px; }
+.score-label { margin-top:12px; font-size:30px; letter-spacing:5px; color:#fecdd3; font-weight:700; }
+.grade-pill {
+  display:inline-block; margin-top:20px; padding:12px 40px; border-radius:999px;
+  background:linear-gradient(90deg,#f43f5e,#fb7185); color:#3d0110;
+  font-size:30px; font-weight:900; letter-spacing:4px;
+  box-shadow:0 8px 30px rgba(245,158,11,.4);
+}
+.grade-note { margin-top:16px; font-size:26px; color:#d9a0ac; letter-spacing:2px; }
+
+/* 雷达 + 四轴明细 */
+.axis-section { display:flex; gap:36px; margin-top:64px; align-items:flex-start; }
+.radar-box { width:400px; flex-shrink:0; text-align:center; }
+.radar-title { font-size:26px; letter-spacing:5px; color:#c4b5fd; margin-bottom:6px; }
+.axis-list { flex:1; }
+.axis-item {
+  background:linear-gradient(135deg, rgba(244,63,94,.18), rgba(76,5,25,.14));
+  border:1px solid rgba(253,164,175,.32);
+  border-left:6px solid #f43f5e;
+  border-radius:18px; padding:24px 28px; margin-bottom:22px;
+}
+.axis-item:nth-child(2){ border-left-color:#fb7185; }
+.axis-item:nth-child(3){ border-left-color:#fda4af; }
+.axis-item:nth-child(4){ border-left-color:#fecdd3; }
+.axis-head { display:flex; justify-content:space-between; align-items:baseline; }
+.axis-name { font-size:29px; font-weight:900; color:#f3eefc; letter-spacing:1px; }
+.axis-score { font-family:"Noto Serif CJK SC",serif; font-size:38px; font-weight:900; color:#fb7185; white-space:nowrap; }
+.axis-score small { font-size:22px; color:#d9a0ac; font-weight:400; }
+.bar { margin-top:14px; height:14px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px;
+  background:linear-gradient(90deg,#be123c,#f43f5e,#fda4af);
+  box-shadow:0 0 14px rgba(251,113,133,.8); }
+.axis-evi { margin-top:14px; font-size:26px; color:#dcb3bc; letter-spacing:1px; line-height:1.55; }
+
+/* 型名卡 */
+.type-card {
+  margin-top:56px; border-radius:26px; padding:46px 48px; position:relative;
+  background:linear-gradient(160deg, rgba(244,63,94,.2), rgba(26,5,11,.9));
+  border:2px solid rgba(253,164,175,.6);
+  box-shadow:0 0 60px rgba(245,158,11,.35), inset 0 0 40px rgba(244,63,94,.1);
+}
+.type-card::before {
+  content:""; position:absolute; inset:-2px; border-radius:26px;
+  border:1px solid rgba(253,164,175,.32); pointer-events:none;
+}
+.type-name { text-align:center; font-family:"Noto Serif CJK SC",serif; font-size:54px; font-weight:900; letter-spacing:8px;
+  background:linear-gradient(90deg,#fff1f2,#fda4af);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.type-desc { margin-top:26px; text-align:center; font-size:30px; line-height:1.7; color:#f9e2e6; }
+.rx-line { margin-top:30px; text-align:center; }
+.rx-tag { display:inline-block; padding:9px 26px; border-radius:999px; background:rgba(245,158,11,.18);
+  border:1px solid rgba(251,191,36,.55); color:#fb7185; font-size:25px; font-weight:700; letter-spacing:3px; }
+.rx-text { margin-top:18px; text-align:center; font-size:34px; font-weight:900; color:#fecdd3; letter-spacing:2px; line-height:1.6; }
+.rx-next { margin-top:20px; text-align:center; font-size:25px; color:#d9a0ac; letter-spacing:2px; }
+
+/* 下一步 */
+.sum-card { margin-top:52px; border-radius:24px; padding:40px 46px;
+  background:rgba(255,255,255,.05); border:1.5px solid rgba(253,230,138,.5); }
+.sum-title { text-align:center; font-size:31px; font-weight:900; letter-spacing:12px;
+  background:linear-gradient(90deg,#fff1f2,#fda4af);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.sum-text { margin-top:24px; font-size:29px; line-height:2.0; color:#f9e2e6; text-align:justify; }
+.sum-text b { color:#fbbf24; font-weight:900; }
+.sum-text em { font-style:normal; color:#ffffff; font-weight:900; }
+
+.next-box { margin-top:52px; text-align:center; }
+.next-title { font-size:27px; letter-spacing:12px; color:#fb7185; font-weight:700; }
+.next-main { margin-top:20px; font-size:36px; font-weight:900; color:#fff; line-height:1.65; }
+.next-main em { font-style:normal; color:#fbbf24; }
+.next-sub { margin-top:14px; font-size:27px; color:#d9a0ac; line-height:1.6; }
+
+/* 数据源与底栏 */
+.src { margin-top:50px; text-align:center; font-size:24px; color:#ad8290; letter-spacing:2px; line-height:1.7; }
+.divider { height:1px; width:76%; margin:46px auto 0;
+  background:linear-gradient(90deg, transparent, rgba(253,164,175,.5), transparent); }
+.foot { margin-top:38px; text-align:center; }
+.foot .tagline { font-size:30px; font-weight:900; letter-spacing:8px;
+  background:linear-gradient(90deg,#fb7185,#fda4af);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.foot .note { margin-top:14px; font-size:21px; color:#8a5b66; letter-spacing:3px; }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="star" style="width:4px;height:4px;top:120px;left:140px"></div>
+<div class="star" style="width:3px;height:3px;top:300px;right:170px"></div>
+<div class="star" style="width:5px;height:5px;top:640px;left:80px;opacity:.35"></div>
+<div class="star" style="width:3px;height:3px;top:900px;right:90px;opacity:.4"></div>
+<div class="star" style="width:4px;height:4px;bottom:520px;left:200px;opacity:.3"></div>
+<div class="star" style="width:3px;height:3px;bottom:200px;right:230px;opacity:.45"></div>
+
+<div class="wrap">
+  <div class="brand">
+    <span class="badge">才赋学堂</span>
+    <h1>IP才赋值 · 才赋报告</h1>
+    <div class="sub">四码 · 分数 · 带档 · 型名 · 处方</div>
+  </div>
+  <div class="line"></div>
+
+  <div class="code-block">
+    <div class="code-letters">
+      <div class="code-letter">{{四码第1字}}</div>
+      <div class="code-letter">{{四码第2字}}</div>
+      <div class="code-letter">{{四码第3字}}</div>
+      <div class="code-letter">{{四码第4字}}</div>
+    </div>
+    <div class="code-tag">本钱 Blank · 方向 North · 引擎 Drive · 心态 Powered</div>
+    <div class="score-line">
+      <div class="score-num">{{总分0-100}}<small> / 100</small></div>
+      <div class="score-label">总&nbsp;分</div>
+      <div class="grade-pill">{{带档判词——按 caifu-value.md 带档区间表选一，格式「XX带 · NN-NN 分」：80-100=快捡带 / 60-79=起步带 / 40-59=补课带 / 0-39=点灯带}}</div>
+      <div class="grade-note">{{带档提醒——按 caifu-value.md 指导基调给一句：快捡带=直接干别再准备；起步带=按型处方盯短板轴；补课带=先补最短板轴一次补一轴；点灯带=先心态后方法}}</div>
+    </div>
+  </div>
+
+  <div class="axis-section">
+    <div class="radar-box">
+      <div class="radar-title">四轴雷达图</div>
+    <div style="position:relative; width:400px; height:400px; margin:0 auto;">
+      <svg width="330" height="330" viewBox="0 0 330 330" style="position:absolute; left:35px; top:35px;">
+        <defs>
+          <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fb7185" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#be123c" stop-opacity=".55"/>
+          </linearGradient>
+        </defs>
+        <!-- 网格：4层，中心(165,165)，半径165 -->
+        <g stroke="rgba(253,164,175,.32)" fill="none" stroke-width="1.2">
+          <polygon points="165,25 305,165 165,305 25,165"/>
+          <polygon points="165,65 265,165 165,265 65,165"/>
+          <polygon points="165,105 225,165 165,225 105,165"/>
+          <polygon points="165,145 185,165 165,185 145,165"/>
+          <line x1="165" y1="165" x2="165" y2="25"/><line x1="165" y1="165" x2="305" y2="165"/>
+          <line x1="165" y1="165" x2="165" y2="305"/><line x1="165" y1="165" x2="25" y2="165"/>
+        </g>
+        <!-- 雷达坐标公式：中心(165,165)，满半径165，每1分=6.6px。四点顺序=本钱(右),方向(上),引擎(下),心态(左)：
+             本钱X=165+6.6×本钱分, Y=165 ｜ 方向X=165, Y=165-6.6×方向分 ｜ 引擎X=165, Y=165+6.6×引擎分 ｜ 心态X=165-6.6×心态分, Y=165 -->
+        <polygon points="{{雷达四点坐标——按上方公式算，格式：本钱X,165 165,方向Y 165,引擎Y 心态X,165}}" fill="url(#rg)" stroke="#fda4af" stroke-width="3"/>
+        <g fill="#fda4af"><circle cx="{{本钱X}}" cy="165" r="6"/><circle cx="165" cy="{{方向Y}}" r="6"/><circle cx="165" cy="{{引擎Y}}" r="6"/><circle cx="{{心态X}}" cy="165" r="6"/></g>
+      </svg>
+      <div style="position:absolute; top:0; left:0; right:0; text-align:center; font-size:26px; color:#f9e2e6; font-weight:700;">方向 North</div>
+      <div style="position:absolute; right:-6px; top:150px; font-size:26px; color:#f9e2e6; font-weight:700;">本钱<br>Asset</div>
+      <div style="position:absolute; bottom:0; left:0; right:0; text-align:center; font-size:26px; color:#f9e2e6; font-weight:700;">引擎 Drive</div>
+      <div style="position:absolute; left:-6px; top:150px; font-size:26px; color:#f9e2e6; font-weight:700; text-align:right;">心态<br>Powered</div>
+    </div>
+      <div style="font-size:23px;color:#ad8290;letter-spacing:2px;margin-top:4px;">四轴满格 · 每轴满分 25</div>
+    </div>
+    <div class="axis-list">
+      <!-- 四轴排序铁律：四轴按分数从低到高排位（最低分=第1位，最弱轴排最上面）；轴名按该位的实际轴填写，四轴各出现一次不重不漏；雷达图方位固定：本钱=右 方向=上 引擎=下 心态=左，与排位无关 -->
+      <div class="axis-item">
+        <div class="axis-head"><span class="axis-name">第1位 · {{第1位轴名——分数最低的轴（本钱轴 Asset/方向轴 North/引擎轴 Drive/心态轴 Powered 四选一）}}</span><span class="axis-score">{{第1轴分数0-25}}<small> / 25</small></span></div>
+        <div class="bar"><div class="bar-fill" style="width:{{第1轴分数×4}}%"></div></div>
+        <div class="axis-evi">{{第1轴证据——一句白话概括这条轴的得分依据，来自两表材料}}</div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-head"><span class="axis-name">第2位 · {{第2位轴名——分数第二低的轴}}</span><span class="axis-score">{{第2轴分数0-25}}<small> / 25</small></span></div>
+        <div class="bar"><div class="bar-fill" style="width:{{第2轴分数×4}}%"></div></div>
+        <div class="axis-evi">{{第2轴证据}}</div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-head"><span class="axis-name">第3位 · {{第3位轴名——分数第三低的轴}}</span><span class="axis-score">{{第3轴分数0-25}}<small> / 25</small></span></div>
+        <div class="bar"><div class="bar-fill" style="width:{{第3轴分数×4}}%"></div></div>
+        <div class="axis-evi">{{第3轴证据}}</div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-head"><span class="axis-name">第4位 · {{第4位轴名——分数最高的轴}}</span><span class="axis-score">{{第4轴分数0-25}}<small> / 25</small></span></div>
+        <div class="bar"><div class="bar-fill" style="width:{{第4轴分数×4}}%"></div></div>
+        <div class="axis-evi">{{第4轴证据}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-card">
+    <div class="type-name">型名 ｜ {{型名——必须从 caifu-value.md「十六格对照表」按四码选出型名 · 带档，不许自创型名}}</div>
+    <div class="type-desc">{{型名白话解读——一两句人话讲这个型的状态，不堆术语}}</div>
+    <div class="rx-line"><span class="rx-tag">处方第一步</span></div>
+    <div class="rx-text">{{处方第一步——一句具体到本周的禁令或动作}}</div>
+    <div class="rx-next">30 天回炉复评 + 四码四轴位移，分数变化即成长</div>
+  </div>
+
+  <div class="sum-card">
+    <div class="sum-title">学 员 总 结</div>
+    <div class="sum-text">{{200字学员总结——必填，四句话结构：①这人干嘛的（一句话身份）②问题卡点 ③主要特征（四码合出的行为特征）④定位建议（建议往__试）。全部取自本次诊断，人话不堆术语}}</div>
+  </div>
+
+  <div class="next-box">
+    <div class="next-title">下 一 步</div>
+    <div class="next-main">把这份才赋报告<em>直接提交给村长老谢</em>，预约一对一的诊断（每人 20 分钟）</div>
+  </div>
+
+  <div class="src">数据源：捡钱雷达五维 × IP账号定位六维（11 维供血 · 操盘 {{操盘权重百分比}} · 自评 {{自评权重百分比}}）</div>
+  <div class="divider"></div>
+  <div class="foot">
+    <div class="tagline">才赋值 CFV ｜ 四码+分数+带档+型名+处方</div>
+    <div class="note">型是状态不是判决 · 30 天复评可升级</div>
+  </div>
+</div>
+<div style="height:10px;background:#ff00ff;margin-top:0"></div></body>
+</html>
